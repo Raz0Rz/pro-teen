@@ -1,0 +1,62 @@
+$btn_color: #D34A23;
+$text-color: #09344D;
+.btn_alt{
+    background-color: transparent;
+    border: 1px solid $btn_color;
+    border-radius: 30px;
+    color: $btn_color;
+    padding: 10px 20px;
+    width: auto;
+    max-width: 100%;
+    height: auto;
+    max-height: 100%;
+    font-size: clamp(1rem, 2vw, 1.5rem);
+    transition: background-color 0.3s ease, color 0.3s ease;
+    &:hover {
+        background-color: $btn_color;
+        color: #fff;
+    }
+    cursor: pointer;
+}
+.btn_uniq {
+  display: inline-block;
+
+  // сброс системного оформления кнопки — без этого браузер рисует свою рамку
+  background: none;
+  border: none;
+  cursor: pointer;
+  font: inherit;
+
+  font-size: clamp(0.95rem, 2vw, 1.3rem);
+  color: $text-color;
+  padding: 0 8px 0;
+  line-height: 1;
+
+  // линия через границу блока
+  border-bottom: 2px solid $btn_color;
+
+  transition: transform 0.2s ease;
+
+  &:hover {
+    transform: scale(1.03);
+  }
+}
+.btn_standart{
+    border: 1px solid $btn_color;
+    display: inline-flex;
+    min-width: auto;
+    border-radius: 30px;
+    background-color: $btn_color;
+    padding: 10px 18px;
+    color: white;
+    cursor: pointer;
+    justify-content: center;
+
+    transition: background-color 0.3s ease, color 0.3s ease;
+
+    &:hover {
+        background-color: transparent;
+        color: $btn_color;
+    }
+    font-size: clamp(0.95rem, 2vw, 1.3rem);
+}

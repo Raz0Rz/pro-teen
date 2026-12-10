@@ -1,0 +1,394 @@
+.contacts_box{
+    padding-left: 40px;
+    display: flex;
+    flex-direction: row;
+    margin-top: 0;
+}
+
+.left_contact_box{
+    display: flex;
+    flex-direction: column;
+}
+
+.box_txt_contact{
+    max-width: 60%;
+}
+.box_txt_contact h1{
+    margin-bottom: 0;
+}
+.all_info{
+    display: flex;
+    flex-direction: row;
+}
+.contact_info_ekat{
+    display: flex;
+    gap: 10px;
+    margin-right: 95px;
+}
+.info_ek{
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+.info_ek h3{
+    font-size: 24px;
+    font-family: 'Golos Text';
+    color: #000000;
+    margin: 0;
+}
+.info_ek p{
+    font-size: 16px;
+    color: #000000;
+    margin: 0;
+}
+.contact_info_telvk{
+    display: flex;
+    flex-direction: column;
+    margin-left: 20px;
+    gap: 35px;
+}
+.tel{
+    display: flex;
+    flex-direction: row;
+    gap: 25px;
+}
+.tel p, .vk a{
+    font-size: 24px;
+}
+.vk{
+    display: flex;
+    flex-direction: row;
+    gap: 25px;
+}
+.tel img{
+    width: 63px;
+    height: 63px;
+}
+.vk img{
+    width: 70px;
+    height: 41px;
+}
+
+.right_contact_box {
+    position: relative;
+}
+
+.mandarin_box {
+    position: relative;
+    display: inline-block;
+}
+
+.mandarin_img {
+    display: block;
+    width: 100%;
+}
+
+.mandarin_leaf {
+    position: absolute;
+    top: 152px;      /* вместо 51.5% */
+    left: 140px;
+    width: 21%;
+    z-index: 2;
+    pointer-events: none;
+}
+
+.mandarin_box .button,
+.mandarin_box button {
+    position: absolute;
+    bottom: 12%;
+    left: 15%;
+    z-index: 1;
+    white-space: nowrap;
+}
+
+.btn_standart{
+    padding-left: 30px;
+    padding-right: 30px;
+    padding-top: 10px;
+    padding-bottom: 10px;
+}
+
+.mandarin_box {
+    position: relative;
+    display: inline-block;
+}
+
+.mandarin_img {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+.mandarin_group {
+    position: absolute;
+    bottom: 12%;
+    left: 15%;
+    z-index: 1;
+}
+
+.mandarin_leaf {
+    position: absolute;
+    top: -84px;  
+    left: 100%;      
+    width: 150px; 
+    z-index: 3;
+    pointer-events: none;
+    transform: translateX(-50%);
+}
+
+.mandarin_group .button,
+.mandarin_group button {
+    position: relative;
+    white-space: nowrap;
+}
+
+@media (max-width: 600px) {
+    .contacts_box {
+        position: relative;
+        display: flex;
+        flex-direction: column;
+        gap: 25px;
+        width: 100%;
+        padding: 0; /* Убираем лишние паддинги, чтобы мандарин прилипал к краю */
+        margin-top: 0;
+        z-index: 1;
+    }
+
+    .left_contact_box {
+        position: relative;
+        padding-left: 22px;
+        z-index: 2; /* Текст поверх мандарина */
+        width: 100%;
+        min-width: 0;
+    }
+
+    .box_txt_contact {
+        width: 100%;
+        max-width: none;
+    }
+
+    .box_txt_contact h1 {
+        margin: 0 0 12px;
+        font-size: clamp(28px, 7.5vw, 34px);
+        line-height: 1.2;
+    }
+
+    .box_txt_contact p {
+        margin-top: 0;
+        font-size: 16px;
+        line-height: 1.5;
+    }
+
+    .all_info {
+        flex-direction: column;
+        gap: 20px;
+        width: 100%;
+    }
+
+    .contact_info_ekat {
+        align-items: center;
+        gap: 12px;
+        margin-right: 0;
+    }
+
+    .photo_contact {
+        max-width: 48px;
+        max-height: 48px;
+        object-fit: contain;
+    }
+
+    .info_ek {
+        gap: 5px;
+        min-width: 0;
+    }
+
+    .info_ek h3 {
+        font-size: 17px;
+        line-height: 1.3;
+    }
+
+    .info_ek p {
+        font-size: 13px;
+        line-height: 1.35;
+    }
+
+    .contact_info_telvk {
+        flex-direction: column;
+        gap: 14px;
+        margin-left: 0;
+    }
+
+    .tel,
+    .vk {
+        align-items: center;
+        gap: 13px;
+    }
+
+    .tel img {
+        width: 38px;
+        height: 38px;
+        flex: 0 0 38px;
+    }
+
+    .vk img {
+        width: 42px;
+        height: 30px;
+        object-fit: contain;
+        flex: 0 0 42px;
+    }
+
+    .tel p,
+    .vk a {
+        margin: 0;
+        font-size: 16px;
+        overflow-wrap: anywhere;
+    }
+
+    /* --- БЛОК МАНДАРИНА (В САМОМ НИЗУ) --- */
+    .right_contact_box {
+        position: relative;
+        width: 100%;
+        height: 100px;      /* Высота под мандарин */
+        margin-top: -30px;  /* Прижимаем вверх к тексту */
+        margin-bottom: 0; /* Отступ снизу */
+        z-index: 1;
+        pointer-events: none; 
+    }
+
+    .mandarin_box {
+        position: absolute;
+        bottom: 0%;
+        right: 0;           /* Упирается ровно в правый край */
+        width: 100%;
+        max-width: 420px;   /* Размер мандарина */
+         display: block;
+    }
+
+    .mandarin_img {
+        width: 100%;
+        height: auto;
+        object-fit: contain;
+        display: block;
+    }
+
+    .mandarin_group {
+        position: absolute;
+
+        bottom: 15%; 
+        left: 39%;
+        transform: translateX(-50%);
+        
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        z-index: 10;
+        pointer-events: auto;
+        
+        width: 80%; 
+    }
+    
+    .mandarin_group .button,
+    .mandarin_group button {
+        margin: 0;
+        width: 100%; /* Кнопка растягивается на всю ширину группы */
+        max-width: none; /* Убираем старое ограничение в 220px */
+        white-space: normal;
+        font-size: 14px;
+        
+        /* Чтобы текст был ровно по центру */
+        display: flex;
+        justify-content: center;
+        align-items: center;
+    }
+
+    /* Листик оставляем как есть, он привязан к кнопке */
+    .mandarin_leaf {
+        position: absolute;
+        top: -50px;
+        width: 90px;
+        max-width: 30vw;
+        margin-bottom: -10px;
+    }
+
+    /* Скрытие лишних элементов */
+    .fly_list_contact,
+    .list_under_footer {
+        display: none;
+    }
+
+    /* Стили для других секций (программы, кнопки и т.д.) */
+    .programs_viewport {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        width: 100%;
+        gap: 15px;
+    }
+    .box_arrow_left,
+    .box_arrow_right {
+        display: none;
+    }
+    .programs_plush {
+        flex: 0 0 200px;
+        width: 200px;
+        min-height: auto;
+        border-radius: 24px;
+    }
+    .programs_box_list_dlin {
+        display: none;
+    }
+    .under_programs {
+        display: flex;
+        flex-direction: column;
+        margin-top: 0;
+    }
+    .under_programs_button {
+        align-self: center;
+        width: 100%;
+        max-width: none;
+        height: 40px;
+    }
+    .under_programs_button .btn_standart {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        box-sizing: border-box;
+        padding-top: 0;
+        padding-bottom: 0;
+        font-weight: 500;
+    }
+    .under_programs_button .button,
+    .under_programs_button button,
+    .under_programs_button a {
+        min-height: 36px;
+    }
+    .btn_standart {
+        padding: 10px 18px;
+    }
+}
+
+@media (min-width: 601px) and (max-width: 900px) {
+    .contacts_box {
+        padding-left: 24px;
+        gap: 18px;
+    }
+
+    .contact_info_ekat {
+        margin-right: 20px;
+    }
+
+    .tel p,
+    .vk a {
+        font-size: 17px;
+    }
+
+    .tel img {
+        width: 45px;
+        height: 45px;
+    }
+
+    .vk img {
+        width: 48px;
+        height: auto;
+    }
+}

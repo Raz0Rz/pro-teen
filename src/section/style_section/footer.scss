@@ -1,0 +1,214 @@
+.Footer_box {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    margin-top: 25px;
+    padding-left: 55px;
+    padding-right: 120px;
+    align-items: center;
+    min-height: 154px; /* ZOOM-FIX: min-height вместо height, чтобы блок мог расти */
+    height: auto;      /* ZOOM-FIX: разрешаем расти при зуме */
+    padding-bottom: 55px;
+    box-sizing: border-box; /* Чтобы паддинги не раздували ширину */
+}
+
+.footer_left {
+    display: flex;
+    flex-direction: row;
+    align-items: center; /* ZOOM-FIX: выравниваем по центру */
+    gap: 20px;
+}
+
+.footer_left a img {
+    max-width: 130px;
+    width: 100%;
+    height: auto;
+    max-height: 94px;
+}
+
+.line_vert_u {
+    border-right: 2px solid #DFAC79;
+    max-height: 110px;
+    /* Убираем фиксированную высоту, чтобы линия тянулась по контенту */
+    height: 100%;
+}
+
+.footer_left p {
+    font-size: 20px;
+    font-family: 'Manrope';
+    font-weight: Bold;
+    max-width: 200px;
+    margin: 0; /* Убираем дефолтные отступы */
+    line-height: 1.4;
+}
+
+.footer_mid {
+    display: flex;
+    flex-direction: row;
+    gap: 50px;
+    flex-wrap: wrap; /* ZOOM-FIX: разрешаем перенос ссылок при зуме */
+}
+
+.footer_nav a {
+    font-size: 24px;
+}
+
+.footer_icon {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 15px;
+}
+
+.footer_icon a {
+    font-size: 24px;
+}
+
+.vk_icon_foot {
+    max-width: 50px;
+    height: auto;
+    max-height: 30px;
+}
+
+.tel_icon_foot {
+    max-width: 50px;
+    height: auto;
+    max-height: 50px;
+}
+
+
+/* =========================================
+   ПЛАНШЕТЫ И ПРОМЕЖУТОЧНЫЙ ЗУМ (900px)
+========================================= */
+@media (max-width: 900px) {
+    .Footer_box {
+        padding-left: 24px;
+        padding-right: 24px;
+        gap: 24px;
+        flex-wrap: wrap; /* ZOOM-FIX: элементы переносятся, если не влезают */
+        justify-content: center; /* Центрируем всё */
+    }
+
+    .footer_mid {
+        gap: 30px;
+        justify-content: center;
+    }
+
+    .footer_nav a,
+    .footer_icon a,
+    .footer_icon p {
+        font-size: 16px;
+    }
+
+    .footer_left {
+        width: 100%;
+        justify-content: center;
+    }
+}
+
+
+/* =========================================
+   МОБИЛЬНЫЕ И СИЛЬНЫЙ ЗУМ (600px)
+========================================= */
+@media (max-width: 600px) {
+    .Footer_box {
+        display: flex;
+        flex-direction: column;
+        align-items: center; 
+        gap: 24px;
+        width: 100%;
+        height: auto;
+        margin-top: 20px;
+        padding: 10px 20px 35px;
+        box-sizing: border-box;
+    }
+
+    /* ВЕРХНИЙ БЛОК */
+    .footer_left {
+        display: flex;
+        flex-direction: row;
+        align-items: center;
+        justify-content: center; 
+        gap: 12px;
+        width: 100%;
+        margin-left: 0; /* ZOOM-FIX: убрали 90px, из-за которых блок съезжал вправо */
+    }
+
+    .footer_left a {
+        flex: 0 0 auto;
+    }
+
+    .footer_left a img {
+        width: 95px;
+        max-width: 95px;
+        max-height: 70px;
+        object-fit: contain;
+    }
+
+    .line_vert_u {
+        min-height: 55px;
+        max-height: 70px;
+    }
+
+    .footer_left p {
+        margin: 0;
+        max-width: 190px;
+        font-size: 14px;
+        line-height: 1.35;
+        text-align: left; 
+    }
+
+    /* СРЕДНИЙ БЛОК (Ссылки) */
+    .footer_mid {
+        display: flex;
+        flex-direction: column; /* ZOOM-FIX: на телефонах ссылки лучше в колонку, либо grid, если хочешь */
+        align-items: center;
+        gap: 15px;
+        width: 100%;
+    }
+
+    .footer_nav a {
+        display: inline-block;
+        font-size: 15px;
+        line-height: 1.4;
+    }
+
+    /* НИЖНИЙ БЛОК (Контакты) */
+    .footer_right {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 12px;
+        width: 100%;
+    }
+
+    .footer_icon {
+        display: flex;
+        align-items: center; 
+        gap: 12px;
+        justify-content: flex-start; 
+        width: 100%;
+        max-width: 280px; /* Чтобы контакты не расползались на всю ширину */
+    }
+
+    .footer_icon p,
+    .footer_icon a {
+        margin: 0;
+        font-size: 14px;
+        overflow-wrap: anywhere;
+    }
+
+    .vk_icon_foot {
+        width: 36px;
+        max-width: 36px;
+        max-height: 24px;
+        object-fit: contain;
+    }
+
+    .tel_icon_foot {
+        width: 34px;
+        max-width: 34px;
+        max-height: 34px;
+        object-fit: contain;
+    }
+}

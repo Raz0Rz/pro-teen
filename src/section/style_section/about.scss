@@ -1,0 +1,421 @@
+.about_box{
+    display: flex;
+    flex-direction: column;
+    padding-left: 40px;
+}
+.top_about_box{
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;              /* ZOOM-FIX: перенос */
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 24px;
+}
+.txt_about_box h2{
+    margin: 0;
+    margin-bottom: 20px;
+}
+.txt_about_box h1{
+    margin: 0;
+}
+.txt_about_box p{
+    margin-bottom: 0px;
+}
+.txt_about_box{
+    width: 100%;
+    min-width: 0;
+    margin-bottom: 40px;
+}
+.top_left_about_box{
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    max-width: 670px;
+    flex: 1 1 auto;
+    min-width: 0;
+    margin-top: 65px;
+}
+.btn-box{
+    display: flex;
+    flex-direction: row;
+    gap: 15px;
+    margin-bottom: 25px;
+}
+.text_under_btn_about{
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 10px;
+}
+.text_under_btn_about p{
+    font-size: clamp(1rem, 1.25vw, 1.25rem);
+    margin: 0;
+}
+.text_under_btn_about img{
+    height: 7px;
+    width: auto;
+}
+
+.top_right_about_box {
+  position: relative;
+  max-width: 800px;
+  flex: 0 1 40%;             
+  width: 100%;
+}
+
+.mainphoto {
+  display: block;
+  width: 100%;
+  height: auto;
+  position: relative;
+  z-index: 2;
+}
+
+.ylist {
+  position: absolute;
+  top: 5%;
+  left: 0;
+  width: 20%;
+  z-index: 1;
+  pointer-events: none;
+  user-select: none;
+
+  img {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+}
+
+.glist {
+  position: absolute;
+  bottom: 3%;
+  right: 0;
+  width: 24%;
+  z-index: 3;
+  pointer-events: none;
+  user-select: none;
+
+  img {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+}
+
+.bot_about_box{
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;              
+    justify-content: space-between; /* ZOOM-FIX: возвращаем прижатие к краям */
+    align-items: flex-start;
+    gap: 24px;
+    margin-top: 55px;
+}
+
+.txt_h1_about{
+    max-width: 570px;
+    max-height: none;             
+}
+
+.txt_h1_about h1{
+    margin-top: 0;
+}
+
+.txt_p_about{
+    max-width: 695px;
+    max-height: none;             
+    white-space: pre-wrap;
+    position: relative;
+    z-index: 3;
+}
+
+.bot_right_about_box{
+    display: flex;
+    flex-direction: row;
+    align-items: stretch;         /* ZOOM-FIX: возвращаем растягивание, чтобы линии были одинаковыми */
+    gap: 25px;
+    margin-right: 40px;
+    max-width: clamp(440px, 52vw, 520px);
+    max-height: none;             
+    width: 100%;
+    flex: 0 1 auto;               
+    min-width: 0;                 
+    box-sizing: border-box;
+}
+
+.znachki{
+    display: flex;
+    flex-direction: column;
+    justify-content: center;      /* ZOOM-FIX: возвращаем центрирование контента */
+    align-items: center;
+    border-right: 2px solid #DFAC79;
+    padding-right: 25px;
+    min-width: 100px;             
+    flex: 1 1 0;                  
+    box-sizing: border-box;
+}
+
+.znachki img {
+    max-width: 100%;
+    height: auto;
+    object-fit: contain;
+}
+
+.box_txt_znach{
+    max-width: 170px;
+}
+.text_znachki{
+    font-family: 'Manrope', sans-serif;
+    text-align: center;
+    font-weight: 500;
+    font-size: clamp(12px, 1.2vw, 16px); 
+}
+.bot_left_about_box{
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    z-index: 3;
+}
+.bot_left_about_box > div:last-child {
+    position: absolute;
+    bottom: -70px;
+    left: -35px;
+    max-width: 160px;             
+    pointer-events: none;
+    user-select: none;
+    z-index: 2;
+
+    img {
+        display: block;
+        width: 100%;
+        height: auto;
+    }
+}
+
+/* ZOOM-FIX: Промежуточный брейкпоинт для планшетов/зума, когда карточки уже не влезают */
+@media (max-width: 1100px) {
+    .bot_about_box {
+        flex-direction: column;   
+        align-items: flex-start;
+    }
+    .bot_right_about_box {
+        margin-top: 30px;
+        margin-right: 0;
+        max-width: 100%;
+        width: 100%;
+        justify-content: space-between; /* Распределяем карточки по ширине */
+    }
+    .znachki {
+        padding-right: 15px;
+    }
+}
+
+/* ZOOM-FIX: При сильном зуме (или узком экране) скрываем фото совсем */
+@media (max-width: 1100px) {
+    .top_right_about_box {
+        display: none;
+    }
+}
+
+@media (max-width: 600px) {
+    .about_box {
+        padding: 0 20px;
+        width: 100%;
+    }
+
+    .top_about_box {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 20px;
+    }
+
+    .top_left_about_box {
+        width: 100%;
+        max-width: none;
+        margin-top: 28px;
+    }
+
+    .txt_about_box {
+        margin-bottom: 22px;
+    }
+
+    .txt_about_box h2 {
+        margin-bottom: 12px;
+        font-size: 18px;
+        line-height: 1.35;
+    }
+
+    .txt_about_box h1 {
+        font-size: clamp(29px, 8vw, 36px);
+        line-height: 1.18;
+    }
+
+    .txt_about_box p {
+        margin-top: 15px;
+        font-size: 16px;
+        line-height: 1.5;
+    }
+
+    .btn-box {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 10px;
+        margin-bottom: 18px;
+    }
+
+    .btn-box .button,
+    .btn-box button,
+    .btn-box a {
+        width: 100%;
+        max-width: 100%;
+        white-space: normal;
+        text-align: center;
+    }
+
+    .text_under_btn_about {
+        flex-wrap: wrap;
+        gap: 7px;
+    }
+
+    .text_under_btn_about p {
+        font-size: 13px;
+    }
+
+    /* Оно уже скрыто в @media (max-width: 900px), но на всякий случай дублируем */
+    .top_right_about_box {
+        display: none;
+    }
+
+    .mainphoto {
+        width: 100%;
+        height: auto;
+        border-radius: 24px;
+    }
+
+    .ylist {
+        width: 18%;
+    }
+
+    .glist {
+        width: 21%;
+    }
+
+    .bot_about_box {
+        flex-direction: column;
+        gap: 22px;
+        margin-top: 38px;
+    }
+
+    .bot_left_about_box {
+        width: 100%;
+    }
+
+    .txt_h1_about {
+        max-width: none;
+        max-height: none;
+    }
+
+    .txt_h1_about h1 {
+        font-size: clamp(27px, 7vw, 33px);
+        line-height: 1.2;
+    }
+
+    .txt_p_about {
+        max-width: none;
+        max-height: none;
+        white-space: normal;
+    }
+
+    .txt_p_about p {
+        font-size: 15px;
+        line-height: 1.5;
+    }
+
+    .bot_left_about_box > div:last-child {
+        width: 105px;
+        max-width: 105px;
+        left: -18px;
+        bottom: -42px;
+    }
+
+    .bot_right_about_box {
+        position: relative;
+        z-index: 5;
+        width: 100%;
+        max-width: none;
+        max-height: none;
+        margin: 12px 0 0;
+        gap: 10px;
+        justify-content: space-between;
+        flex-direction: row; 
+        align-items: stretch; /* Возвращаем растягивание для линий */
+    }
+
+    .znachki {
+        flex: 1 1 0;
+        min-width: 0;
+        padding: 0 7px;
+        border-right: 1px solid #DFAC79;
+    }
+
+    .znachki:last-child {
+        border-right: 0;
+    }
+
+    .box_img_znach img {
+        width: 58px;
+        height: 58px;
+        object-fit: contain;
+    }
+
+    .box_txt_znach {
+        max-width: 100%;
+    }
+
+    .text_znachki {
+        margin: 8px 0 0;
+        font-size: 13px;
+        line-height: 1.3;
+    }
+
+    .btn_standart{
+        text-align: center;
+    }
+    .text_under_btn_about{
+        display: none;
+    }
+    .line_vert{
+        display: none;
+    }
+    .btn_uniq{
+        display: none;
+    }
+}
+
+@media (min-width: 601px) and (max-width: 900px) {
+    .about_box {
+        padding-left: 24px;
+    }
+
+    .top_about_box {
+        gap: 20px;
+    }
+
+    .top_left_about_box {
+        margin-top: 35px;
+    }
+
+    .bot_about_box {
+        gap: 20px;
+    }
+
+    .bot_right_about_box {
+        margin-right: 20px;
+        gap: 12px;
+    }
+
+    .znachki {
+        padding-right: 12px;
+    }
+}

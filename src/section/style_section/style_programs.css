@@ -1,0 +1,1108 @@
+/* =========================================
+   ОСНОВНАЯ СЕКЦИЯ
+========================================= */
+
+.programs_box {
+    position: relative;
+    width: 100%;
+    padding: 60px 0 0;
+    box-sizing: border-box;
+    overflow: hidden;
+    font-family: 'Manrope', sans-serif;
+    padding-top: 0;
+    margin-top: 75px;
+}
+
+/* =========================================
+   ЗАГОЛОВОК
+========================================= */
+
+.programs_heading {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    text-align: center;
+    margin-bottom: 45px;
+}
+
+.programs_heading h1 {
+    margin: 0;
+    color: #173d50;
+    font-family: 'Manrope', sans-serif;
+    font-size: clamp(30px, 3.2vw, 46px);
+    font-weight: 700;
+}
+
+/* =========================================
+   ДЕКОРАТИВНЫЕ ЭЛЕМЕНТЫ
+========================================= */
+
+.programs_box_list_korot {
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 230px;
+    z-index: 0;
+    pointer-events: none;
+}
+
+.programs_box_list_korot img {
+    width: 100%;
+    height: auto;
+    display: block;
+}
+
+.programs_box_list_dlin {
+    position: absolute;
+    bottom: -200px;
+    left: 0%;
+    width: 60%;
+    z-index: 0;
+    pointer-events: none;
+}
+
+.programs_box_list_dlin img {
+    display: block;
+    width: 90%;
+    height: auto;
+}
+
+/* =========================================
+   КАРУСЕЛЬ
+========================================= */
+
+.programs_plush_box {
+    position: relative;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0 100px 100px;
+    box-sizing: border-box;
+}
+
+/* Область просмотра карточек */
+
+.programs_viewport {
+    position: relative;
+    width: min(940px, 100%);
+    overflow: hidden;
+    z-index: 2;
+}
+
+/* Контейнер карточек */
+
+.programs_list_wrapper {
+    display: flex;
+    align-items: stretch;
+    gap: 20px;
+    width: max-content;
+    transition: transform 0.4s ease;
+    will-change: transform;
+}
+
+/* =========================================
+   КАРТОЧКА ПРОГРАММЫ
+========================================= */
+
+.programs_plush {
+    position: relative;
+    flex: 0 0 var(--card-width, 300px);
+    width: var(--card-width, 300px);
+    min-height: 500px;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+
+    box-sizing: border-box;
+
+    background-color: #DBDECC80;
+    border: 1px solid #206850;
+    border-radius: 30px;
+
+    overflow: hidden;
+
+    cursor: pointer;
+
+    font-family: 'Manrope', sans-serif;
+    font-weight: 700;
+
+    transition: box-shadow 0.2s ease;
+}
+
+.programs_plush:hover {
+    box-shadow: 0 8px 20px rgba(23, 61, 80, 0.12);
+}
+
+/* Верх карточки */
+
+.programs_plush_top {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    padding: 22px 18px 15px;
+    flex: 1;
+    box-sizing: border-box;
+}
+
+/* Изображение */
+
+.programs_plush_top img {
+    display: block;
+
+    width: 100%;
+    height: 324px;
+
+    object-fit: cover;
+    border-radius: 22px;
+}
+
+/* Название программы */
+
+.programs_plush_top h2 {
+    width: 100%;
+    margin: 20px 0 0;
+
+    text-align: center;
+
+    color: #173d50;
+
+    font-family: 'Manrope', sans-serif;
+    font-size: 19px;
+    font-weight: 700;
+    line-height: 1.4;
+
+    overflow-wrap: break-word;
+}
+
+/* Нижняя часть карточки */
+
+.programs_plush_bot {
+    width: 100%;
+    min-height: 55px;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    box-sizing: border-box;
+
+    border-top: 1px solid #206850;
+}
+
+.programs_plush_bot h2 {
+    margin: 0;
+
+    color: #173d50;
+
+    font-family: 'Manrope', sans-serif;
+    font-size: 28px;
+}
+
+/* =========================================
+   СТРЕЛКИ КАРУСЕЛИ
+========================================= */
+
+.box_arrow_left,
+.box_arrow_right {
+    background: transparent;
+    border: none;
+    outline: none;
+    cursor: pointer;
+}
+
+.box_arrow_left img,
+.box_arrow_right img {
+    display: block;
+
+    max-width: 75px;
+    height: auto;
+
+    object-fit: contain;
+
+    filter: none;
+    transition: none;
+}
+
+.box_arrow_right img {
+    transform: rotate(180deg);
+}
+
+/* =========================================
+   НИЖНИЙ БЛОК
+========================================= */
+
+.under_programs {
+    position: relative;
+    width: 100%;
+    min-height: 250px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+    padding: 55px 7%;
+    box-sizing: border-box;
+    overflow: hidden;
+}
+
+/* Текст нижнего блока */
+
+.under_programs_content {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+}
+
+.under_programs_content h1 {
+    margin: 0 0 15px;
+    color: #173d50;
+    font-family: 'Manrope', sans-serif;
+    font-size: clamp(25px, 3vw, 40px);
+    font-weight: 700;
+}
+
+.under_programs_content p {
+    max-width: 850px;
+    margin: 0;
+    color: #173d50;
+    font-family: 'Manrope', sans-serif;
+    font-size: 18px;
+    font-weight: 500;
+    line-height: 1.6;
+}
+
+/* Декоративные листья */
+
+.top_dark_list_programs,
+.bot_dark_list_programs {
+    position: absolute;
+    z-index: 1;
+    pointer-events: none;
+}
+
+.top_dark_list_programs {
+    top: 0;
+    right: 0;
+    width: 170px;
+}
+
+.bot_dark_list_programs {
+    bottom: 0;
+    left: 0;
+    width: 170px;
+}
+
+.top_dark_list_programs img,
+.bot_dark_list_programs img {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+/* =========================================
+   МОДАЛЬНОЕ ОКНО
+========================================= */
+
+.program_modal_overlay {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    height: 100dvh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 24px;
+    box-sizing: border-box;
+    background: rgba(25, 30, 28, 0.55);
+    backdrop-filter: blur(7px);
+    -webkit-backdrop-filter: blur(7px);
+    z-index: 1004;
+}
+
+.program_modal_content {
+    position: relative;
+    width: 100%;
+    max-width: 1400px;
+    max-height: 92vh;
+    max-height: 92dvh;
+    padding: 35px 55px 45px;
+    box-sizing: border-box;
+    background-color: #ffdfc2;
+    border: 2px solid #bd7958;
+    border-radius: 65px;
+    overflow-y: auto;
+    overflow-x: hidden;
+    z-index: 1;
+}
+
+.program_modal_decoration {
+    position: absolute;
+    left: -60px;
+    bottom: 0%;
+    width: 75%;
+    opacity: 0.4;
+    pointer-events: none;
+    z-index: 0;
+}
+
+.program_modal_decoration img {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+.program_modal_title {
+    position: relative;
+    z-index: 2;
+    margin: 15px 50px 40px;
+    color: #173d50;
+    text-align: center;
+    font-family: 'Manrope', sans-serif;
+    font-size: clamp(27px, 3.5vw, 48px);
+    font-weight: 700;
+    line-height: 1.3;
+}
+
+.program_modal_body {
+    position: relative;
+    z-index: 2;
+    display: grid;
+    grid-template-columns: minmax(250px, 40%) 1fr;
+    gap: 30px;
+    align-items: start;
+}
+
+.program_modal_img {
+    display: block;
+    width: 100%;
+    max-height: 450px;
+    object-fit: cover;
+    border-radius: 30px;
+}
+
+.program_modal_text {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    min-height: 350px;
+    color: #173d50;
+    font-family: 'Manrope', sans-serif;
+    font-size: clamp(16px, 1.6vw, 25px);
+    font-weight: 700;
+    line-height: 1.5;
+}
+
+.program_modal_text p {
+    margin: 0;
+    white-space: pre-line;
+    z-index: 2;
+}
+
+.program_modal_price {
+    margin: 30px 0 0;
+    color: #173d50;
+    font-family: 'Manrope', sans-serif;
+    font-size: clamp(30px, 3vw, 45px);
+    font-weight: 700;
+}
+
+.program_modal_close {
+    position: absolute;
+    top: 25px;
+    right: 30px;
+    width: 45px;
+    height: 45px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+    background: transparent;
+    border: none;
+    color: #bd7958;
+    font-size: 38px;
+    font-weight: 300;
+    line-height: 1;
+    cursor: pointer;
+    z-index: 10;
+    transform: none;
+    transition: none;
+    animation: none;
+}
+
+.program_modal_close:hover,
+.program_modal_close:focus,
+.program_modal_close:active {
+    color: #bd7958;
+    background: transparent;
+    transform: none;
+    transition: none;
+    animation: none;
+}
+
+.program_modal_content::-webkit-scrollbar {
+    width: 9px;
+}
+
+.program_modal_content::-webkit-scrollbar-track {
+    background: transparent;
+    margin: 15px 0;
+}
+
+.program_modal_content::-webkit-scrollbar-thumb {
+    background: rgba(189, 121, 88, 0.65);
+    border-radius: 10px;
+}
+
+/* =========================================
+   ПЛАНШЕТЫ
+========================================= */
+
+@media (max-width: 1000px) {
+    .programs_plush_box {
+        padding-left: 65px;
+        padding-right: 65px;
+    }
+
+    .programs_viewport {
+        width: 100%;
+    }
+
+    .programs_plush {
+        flex: 0 0 var(--card-width, 240px);
+        width: var(--card-width, 240px);
+    }
+
+    .program_modal_content {
+        padding: 35px 35px;
+        border-radius: 45px;
+    }
+
+    .program_modal_body {
+        grid-template-columns: minmax(220px, 40%) 1fr;
+        gap: 22px;
+    }
+
+    .program_modal_text {
+        font-size: 17px;
+    }
+
+    .under_programs {
+        padding: 45px 5%;
+    }
+}
+
+/* =========================================
+   ТЕЛЕФОНЫ
+========================================= */
+
+@media (max-width: 600px) {
+    .programs_box {
+        padding-top: 40px;
+    }
+
+    .programs_heading {
+        margin-bottom: 30px;
+    }
+
+    .programs_heading h1 {
+        font-size: 29px;
+    }
+
+    .programs_plush_box {
+        padding: 0 40px 65px;
+    }
+
+    .programs_viewport {
+        width: 100%;
+    }
+
+    .programs_list_wrapper {
+        gap: 15px;
+    }
+
+    .programs_plush {
+        flex: 0 0 var(--card-width, 260px);
+        width: var(--card-width, 260px);
+        min-height: 430px;
+        border-radius: 24px;
+    }
+
+    .programs_plush_top {
+        padding: 15px;
+    }
+
+    .programs_plush_top img {
+        height: 160px;
+        border-radius: 18px;
+    }
+
+    .programs_plush_top h2 {
+        font-size: 16px;
+        margin-top: 15px;
+    }
+
+    .programs_plush_bot {
+        min-height: 48px;
+    }
+
+    .programs_plush_bot h2 {
+        font-size: 28px;
+    }
+
+    .box_arrow_left,
+    .box_arrow_right {
+        width: 30px;
+        height: 30px;
+    }
+
+    .box_arrow_left {
+        left: 3px;
+    }
+
+    .box_arrow_right {
+        right: 3px;
+    }
+
+    .programs_box_list_korot {
+        width: 110px;
+    }
+
+    .programs_box_list_dlin {
+        width: 75%;
+        left: 5%;
+    }
+
+    .under_programs {
+        min-height: 280px;
+        padding: 40px 22px;
+    }
+
+    .under_programs_content h1 {
+        font-size: 25px;
+    }
+
+    .under_programs_content p {
+        font-size: 15px;
+    }
+
+    .top_dark_list_programs,
+    .bot_dark_list_programs {
+        width: 90px;
+    }
+
+    .program_modal_overlay {
+        padding: 10px;
+    }
+
+    .program_modal_content {
+        max-height: 94dvh;
+        padding: 55px 20px 25px;
+        border-radius: 30px;
+    }
+
+    .program_modal_title {
+        margin: 10px 15px 25px;
+        font-size: 24px;
+    }
+
+    .program_modal_body {
+        display: flex;
+        flex-direction: column;
+        gap: 20px;
+    }
+
+    .program_modal_img {
+        width: 100%;
+        max-height: 280px;
+        object-fit: contain;
+        border-radius: 20px;
+    }
+
+    .program_modal_text {
+        min-height: auto;
+        font-size: 16px;
+        line-height: 1.5;
+    }
+
+    .program_modal_price {
+        margin-top: 20px;
+        font-size: 29px;
+    }
+
+    .program_modal_close {
+        top: 10px;
+        right: 12px;
+        width: 40px;
+        height: 40px;
+        font-size: 32px;
+    }
+
+    .program_modal_decoration {
+        width: 100%;
+        left: 0;
+        bottom: 0;
+    }
+}
+
+.programs_plush_top h2, .programs_plush_bot h2{
+    font-size: 22px;
+}
+
+.programs_plush_top img{
+    object-fit: contain;
+}
+
+.programs_plush_box{
+    gap: 40px;
+}
+
+.under_programs{
+    margin-top: 100px;
+}
+
+/* =========================================
+   НИЖНИЙ БЛОК (ДУБЛЬ)
+========================================= */
+
+.under_programs {
+    position: relative;
+    width: 100%;
+    min-height: 330px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+    padding: 55px 7%;
+    box-sizing: border-box;
+    margin-top: 120px;
+    overflow: hidden;
+}
+
+.under_programs_bg {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: fill;
+    z-index: 0;
+    pointer-events: none;
+}
+
+.under_programs_content {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+}
+
+.under_programs_content h1 {
+    margin: 0 0 15px;
+    color: #173d50;
+    font-family: 'Manrope', sans-serif;
+    font-size: clamp(25px, 3vw, 40px);
+    font-weight: 700;
+}
+
+.under_programs_content p {
+    max-width: 850px;
+    margin: 0;
+    color: #173d50;
+    font-family: 'Manrope', sans-serif;
+    font-size: 18px;
+    font-weight: 500;
+    line-height: 1.6;
+}
+
+.under_programs_button {
+    position: relative;
+    z-index: 2;
+    align-self: flex-end;
+}
+
+.top_dark_list_programs,
+.bot_dark_list_programs {
+    position: absolute;
+    z-index: 1;
+    pointer-events: none;
+}
+
+.top_dark_list_programs {
+    top: 20px;
+    right: 0;
+    width: 170px;
+}
+
+.bot_dark_list_programs {
+    bottom: 60px;
+    left: 0;
+    width: 170px;
+}
+
+.top_dark_list_programs img,
+.bot_dark_list_programs img {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+.under_programs {
+    position: relative;
+    width: 100%;
+    min-height: 400px;
+    background-image: url('../../assets/fon.svg');
+    background-size: 100% 100%;
+    background-position: center;
+    background-repeat: no-repeat;
+    padding-left: 70px;
+}
+
+.bot_dark_list_programs{
+    transform: rotate(180deg)
+}
+
+.under_programs_content h1{
+    font-size: 52px;
+}
+
+.under_programs_content p{
+    font-size: 28px;
+    width: 100%;
+}
+
+.under_programs_content {
+    width: 100%;
+    max-width: 1200px;
+    box-sizing: border-box;
+}
+
+.under_programs_content p {
+    width: 100%;
+    max-width: none;
+}
+
+.under_programs_button{
+    width: 360px;
+    height: 80px;
+}
+
+.program_modal_img_box {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    max-width: 450px;
+    height: 450px;
+    border-radius: 40px;
+    overflow: hidden;
+}
+
+.program_modal_img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* =========================================
+   КАРТОЧКА ПРОГРАММЫ (ИСПРАВЛЕНО)
+========================================= */
+
+.programs_plush {
+    position: relative;
+    flex: 0 0 var(--card-width, 300px);
+    width: var(--card-width, 300px);
+    min-height: 500px; 
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.programs_plush_top {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 30px 18px 25px;
+    flex: 1;
+    box-sizing: border-box;
+}
+
+.programs_plush_top img {
+    display: block;
+    width: 100%;
+    height: 324px;
+    object-fit: cover;
+    border-radius: 22px;
+    flex-shrink: 0; 
+}
+
+.programs_plush_top h2 {
+    width: 100%;
+    margin-bottom: 0;
+    text-align: center;
+    color: #09344D;
+    font-family: 'Manrope', sans-serif;
+    font-size: 19px;
+    font-weight: 700;
+    line-height: 1.4;
+    overflow-wrap: break-word;
+}
+
+@media (max-width: 600px) {
+    .programs_box {
+        margin-top: 10px;
+        padding-top: 25px;
+    }
+
+    .programs_heading {
+        margin-bottom: 24px;
+        padding: 0 18px;
+    }
+
+    .programs_heading h1 {
+        font-size: 29px;
+        line-height: 1.2;
+    }
+
+    .programs_plush_box {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        gap: 0;
+        width: 100%;
+        padding: 0 42px 30px;
+    }
+
+    .programs_viewport {
+        width: 100%;
+        max-width: 280px;
+        overflow: hidden;
+    }
+
+    .programs_list_wrapper {
+        display: flex;
+        gap: 15px;
+        width: max-content;
+    }
+
+    .programs_plush {
+        flex: 0 0 var(--card-width, 240px);
+        width: var(--card-width, 240px);
+        min-height: 365px;
+        border-radius: 24px;
+    }
+
+    .programs_plush_top {
+        padding: 15px 14px;
+    }
+
+    .programs_plush_top img {
+        width: 100%;
+        height: 175px;
+        object-fit: cover;
+        border-radius: 17px;
+    }
+
+    .programs_plush_top h2 {
+        margin-top: 13px;
+        font-size: 16px;
+        line-height: 1.35;
+    }
+
+    .programs_plush_bot {
+        min-height: 48px;
+    }
+
+    .programs_plush_bot h2 {
+        font-size: 21px;
+    }
+
+    .box_arrow_left,
+    .box_arrow_right {
+        position: absolute;
+        top: 42%;
+        z-index: 5;
+        width: 30px;
+        height: 38px;
+        padding: 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .box_arrow_left {
+        left: 7px;
+    }
+
+    .box_arrow_right {
+        right: 7px;
+    }
+
+    .box_arrow_left img,
+    .box_arrow_right img {
+        width: 28px;
+        max-width: 28px;
+        height: auto;
+    }
+
+    .programs_box_list_korot {
+        width: 95px;
+    }
+
+    .programs_box_list_dlin {
+        width: 78%;
+        left: 2%;
+        bottom: -90px;
+    }
+
+    .under_programs {
+        display: flex;
+        flex-direction: column;
+        align-items: stretch;
+        justify-content: center;
+        gap: 18px;
+        width: 100%;
+        min-height: 0;
+        margin-top: 25px;
+        padding: 55px 22px;
+        background-size: auto 100%;
+        background-position: center;
+        background-repeat: no-repeat;
+    }
+
+    .under_programs_content {
+        width: 100%;
+        max-width: none;
+    }
+
+    .under_programs_content h1 {
+        margin-bottom: 12px;
+        font-size: 25px;
+        line-height: 1.2;
+    }
+
+    .under_programs_content p {
+        width: 100%;
+        max-width: none;
+        font-size: 15px;
+        line-height: 1.45;
+    }
+
+    .under_programs_button {
+        align-self: flex-end;
+        width: 100%;
+        max-width: 280px;
+        height: auto;
+    }
+
+    .under_programs_button .button,
+    .under_programs_button button,
+    .under_programs_button a {
+        width: 100%;
+        min-height: 48px;
+        white-space: normal;
+        text-align: center;
+        font-size: 14px;
+    }
+
+    .top_dark_list_programs,
+    .bot_dark_list_programs {
+        width: 85px;
+    }
+
+    .program_modal_overlay {
+        padding: 8px;
+        align-items: center;
+    }
+
+    .program_modal_content {
+        width: 100%;
+        max-height: 94dvh;
+        padding: 52px 17px 22px;
+        border-radius: 25px;
+    }
+
+    .program_modal_title {
+        margin: 8px 12px 20px;
+        font-size: 22px;
+        line-height: 1.25;
+    }
+
+    .program_modal_body {
+        display: flex;
+        flex-direction: column;
+        gap: 16px;
+    }
+
+    .program_modal_img_box {
+        width: 100%;
+        max-width: none;
+        height: auto;
+        max-height: 260px;
+        border-radius: 18px;
+    }
+
+    .program_modal_img {
+        width: 100%;
+        height: 260px;
+        max-height: 260px;
+        object-fit: contain;
+        border-radius: 18px;
+    }
+
+    .program_modal_text {
+        min-height: 0;
+        font-size: 15px;
+        line-height: 1.45;
+    }
+
+    .program_modal_price {
+        margin-top: 16px;
+        font-size: 25px;
+    }
+
+    .program_modal_close {
+        top: 8px;
+        right: 10px;
+        width: 38px;
+        height: 38px;
+        font-size: 29px;
+    }
+}
+
+@media (min-width: 601px) and (max-width: 900px) {
+    .programs_plush_box {
+        padding-left: 55px;
+        padding-right: 55px;
+    }
+
+    .programs_plush {
+        flex: 0 0 var(--card-width, 260px);
+        width: var(--card-width, 260px);
+        min-height: 430px;
+    }
+
+    .programs_plush_top img {
+        height: 260px;
+    }
+
+    .under_programs {
+        min-height: 300px;
+        padding: 45px 5%;
+        background-size: cover;
+    }
+
+    .under_programs_content h1 {
+        font-size: 34px;
+    }
+
+    .under_programs_content p {
+        font-size: 17px;
+    }
+
+    .under_programs_button {
+        width: 290px;
+        height: auto;
+    }
+}
