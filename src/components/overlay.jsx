@@ -1,5 +1,5 @@
 import { createPortal } from 'react-dom';
-import './Overlay.scss';
+import './overlay.scss';
 
 function Overlay({ onClick }) {
     return createPortal(
