@@ -14,22 +14,12 @@ import Overlay from '../components/overlay.jsx';
 import './style_section/style_programs.css';
 
 function Programs() {
-    // Окно для кнопки в нижней части
     const [activeWindow, setActiveWindow] = useState(0);
-
-    // Выбранная программа для модального окна
     const [selectedProgram, setSelectedProgram] = useState(null);
-
-    // Индекс первой карточки (для работы стрелок)
     const [startIndex, setStartIndex] = useState(0);
-
-    // Ссылка на контейнер карточек
     const listRef = useRef(null);
-
-    // Настройки карусели
     const [itemsPerPage, setItemsPerPage] = useState(3);
 
-    // Пересчет количества карточек при изменении ширины окна
     useEffect(() => {
         const updateCarousel = () => {
             const screenWidth = window.innerWidth;
@@ -42,15 +32,24 @@ function Programs() {
             }
 
             setItemsPerPage(count);
+            setStartIndex(0);
+
+            if (listRef.current) {
+                listRef.current.scrollTo({
+                    left: 0,
+                    behavior: 'auto'
+                });
+            }
         };
 
         window.addEventListener('resize', updateCarousel);
         updateCarousel();
 
-        return () => window.removeEventListener('resize', updateCarousel);
+        return () => {
+            window.removeEventListener('resize', updateCarousel);
+        };
     }, []);
 
-    // Блокировка прокрутки страницы при открытом модальном окне
     useEffect(() => {
         document.body.style.overflow = selectedProgram ? 'hidden' : '';
 
@@ -70,77 +69,76 @@ function Programs() {
         };
     }, [selectedProgram]);
 
-    // Закрытие нижнего окна
     const handleClose = () => {
         setActiveWindow(0);
     };
 
-    // --- ЛОГИКА КАРУСЕЛИ ---
-
-    // Функция плавной прокрутки к определенной карточке
     const scrollToCard = (index) => {
         if (!listRef.current) return;
-        
         const card = listRef.current.children[index];
+        
         if (card) {
-            card.scrollIntoView({
-                behavior: 'smooth',
-                block: 'nearest',
-                inline: 'start'
+            listRef.current.scrollTo({
+                left: card.offsetLeft,
+                behavior: 'smooth'
             });
         }
     };
 
-    // Обработчик стрелки "Вперед"
     const handleNext = () => {
-        setStartIndex((prev) => {
-            const nextIndex = Math.min(prev + 1, programs.length - itemsPerPage);
-            scrollToCard(nextIndex);
-            return nextIndex;
-        });
+        const maxIndex = Math.max(0, programs.length - itemsPerPage);
+        const nextIndex = Math.min(startIndex + 1, maxIndex);
+        
+        setStartIndex(nextIndex);
+        scrollToCard(nextIndex);
     };
 
-    // Обработчик стрелки "Назад"
     const handlePrev = () => {
-        setStartIndex((prev) => {
-            const nextIndex = Math.max(prev - 1, 0);
-            scrollToCard(nextIndex);
-            return nextIndex;
-        });
+        const nextIndex = Math.max(startIndex - 1, 0);
+        
+        setStartIndex(nextIndex);
+        scrollToCard(nextIndex);
     };
 
-    // Следим за ручным свайпом (скроллом), чтобы обновлять стрелки
     const handleScroll = () => {
         if (!listRef.current) return;
-        
-        const { scrollLeft, scrollWidth, clientWidth } = listRef.current;
-        const cardWidth = scrollWidth / programs.length;
-        
-        // Вычисляем, какая карточка сейчас первая
-        const newIndex = Math.round(scrollLeft / cardWidth);
-        
-        // Ограничиваем, чтобы не выйти за пределы
-        const maxIndex = programs.length - itemsPerPage;
-        if (newIndex !== startIndex && newIndex <= maxIndex) {
-            setStartIndex(newIndex);
+
+        const cards = Array.from(listRef.current.children);
+        if (!cards.length) return;
+
+        const scrollLeft = listRef.current.scrollLeft;
+        let closestIndex = 0;
+        let smallestDistance = Infinity;
+
+        cards.forEach((card, index) => {
+            const distance = Math.abs(card.offsetLeft - scrollLeft);
+            
+            if (distance < smallestDistance) {
+                smallestDistance = distance;
+                closestIndex = index;
+            }
+        });
+
+        const maxIndex = Math.max(0, programs.length - itemsPerPage);
+        closestIndex = Math.min(closestIndex, maxIndex);
+
+        if (closestIndex !== startIndex) {
+            setStartIndex(closestIndex);
         }
     };
 
-    // Открытие карточки программы
     const handleCardClick = (program) => {
         setSelectedProgram(program);
     };
 
-    // Закрытие модального окна
     const closeProgramModal = () => {
         setSelectedProgram(null);
     };
 
     return (
         <section id="programs" className="programs_box">
-
-            {/* Окно для нижней кнопки */}
             {activeWindow === 4 && <Overlay onClick={handleClose} />}
+            
             {activeWindow === 4 && (
                 <Window
                     className="active"
@@ -149,7 +147,6 @@ function Programs() {
                 />
             )}
 
-            {/* МОДАЛЬНОЕ ОКНО ПРОГРАММЫ */}
             {selectedProgram && (
                 <div
                     className="program_modal_overlay"
@@ -172,7 +169,7 @@ function Programs() {
                         </h2>
 
                         <div className="program_modal_body">
-                            <div className='program_modal_img_box'>
+                            <div className="program_modal_img_box">
                                 <img
                                     src={selectedProgram.img}
                                     alt={selectedProgram.text}
@@ -184,6 +181,7 @@ function Programs() {
                                 <div className="program_modal_decoration">
                                     <img src={list_dlini} alt="" />
                                 </div>
+
                                 <p>
                                     {selectedProgram.description ||
                                         'Подробности программы можно уточнить у нашего центра.'}
@@ -198,19 +196,15 @@ function Programs() {
                 </div>
             )}
 
-            {/* ДЕКОРАТИВНЫЙ ЭЛЕМЕНТ СВЕРХУ */}
             <div className="programs_box_list_korot">
                 <img src={list_korotki} alt="" />
             </div>
 
-            {/* ЗАГОЛОВОК */}
             <div className="programs_heading">
                 <h1>Наши программы</h1>
             </div>
 
-            {/* КАРУСЕЛЬ */}
             <div className="programs_plush_box">
-                {/* Стрелка влево */}
                 <button
                     className="box_arrow_left"
                     onClick={handlePrev}
@@ -220,7 +214,6 @@ function Programs() {
                     <img src={arrow} alt="" />
                 </button>
 
-                {/* Область просмотра карточек */}
                 <div className="programs_viewport">
                     <div
                         ref={listRef}
@@ -235,17 +228,22 @@ function Programs() {
                             >
                                 <div className="programs_plush_top">
                                     <img src={item.img} alt={item.text} />
-                                    <h2>{item.text}</h2>
+                                    
+                                    <h2>
+                                        {item.text}
+                                    </h2>
                                 </div>
+
                                 <div className="programs_plush_bot">
-                                    <h2>{item.price} ₽</h2>
+                                    <h2>
+                                        {item.price} ₽
+                                    </h2>
                                 </div>
                             </div>
                         ))}
                     </div>
                 </div>
 
-                {/* Стрелка вправо */}
                 <button
                     className="box_arrow_right"
                     onClick={handleNext}
@@ -255,20 +253,21 @@ function Programs() {
                     <img src={arrow} alt="" />
                 </button>
 
-                {/* Декоративная ветка снизу */}
                 <div className="programs_box_list_dlin">
                     <img src={list_dlini} alt="" />
                 </div>
             </div>
 
-            {/* НИЖНИЙ БЛОК */}
             <section className="under_programs">
                 <div className="top_dark_list_programs">
                     <img src={list_dark3} alt="" />
                 </div>
 
                 <div className="under_programs_content">
-                    <h1>Здесь не учат быть идеальными родителями</h1>
+                    <h1>
+                        Здесь не учат быть идеальными родителями
+                    </h1>
+
                     <p>
                         Здесь помогают услышать друг друга. Можно прийти
                         с вопросами, сомнениями и сложностями — начнём
@@ -289,7 +288,6 @@ function Programs() {
                     <img src={list_dark3} alt="" />
                 </div>
             </section>
-
         </section>
     );
 }

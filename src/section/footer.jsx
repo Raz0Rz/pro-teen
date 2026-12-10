@@ -26,7 +26,7 @@ function Footer(){
             <div className="footer_right">
                 <div className="footer_icon">
                     <img className="tel_icon_foot" src={tel} alt="Номер телефона:" />
-                    <p>+7(978)764-13-16</p>
+                    <p>+7(978)111-63-30</p>
                 </div>
                 <div className="footer_icon">
                     <img className="vk_icon_foot" src={vkicon} alt="Вконтакте:" />

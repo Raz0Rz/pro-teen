@@ -85,7 +85,7 @@
 
 .mandarin_leaf {
     position: absolute;
-    top: 152px;      /* вместо 51.5% */
+    top: 152px;
     left: 140px;
     width: 21%;
     z-index: 2;
@@ -258,7 +258,7 @@
     .mandarin_box {
         position: absolute;
         bottom: 0%;
-        right: 0;           /* Упирается ровно в правый край */
+        right: 0;
         width: 100%;
         max-width: 420px;   /* Размер мандарина */
          display: block;
@@ -323,10 +323,6 @@
         align-items: center;
         width: 100%;
         gap: 15px;
-    }
-    .box_arrow_left,
-    .box_arrow_right {
-        display: none;
     }
     .programs_plush {
         flex: 0 0 200px;

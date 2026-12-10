@@ -49,7 +49,7 @@ function Contacts(){
                     <div className='contact_info_telvk'>
                         <div className='tel'>
                             <img className='photo_contact' src={tel} alt="Номер телефона:" />
-                            <p>+7(978)764-13-16</p>
+                            <p>+7(978)111-63-30</p>
                         </div>
                         <div className='vk'>
                             <img className='photo_contact' src={vkicon} alt="Вконтакте:" />
