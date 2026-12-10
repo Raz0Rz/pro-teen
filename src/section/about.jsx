@@ -80,7 +80,7 @@ function About(){
                     <div className='txt_p_about'>
                         <p>{main_text_bot.text}</p>
                     </div>
-                    <div>
+                    <div className='list_about_green'>
                         <img src={list_dark2} alt="" />
                     </div>
                 </div>

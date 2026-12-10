@@ -19,7 +19,7 @@ function App() {
       <Programs></Programs>
       <div>
         <Contacts></Contacts>
-        <Line/>
+        <Line className='between'/>
         <Footer></Footer>
       </div>
       <div className='list_under_footer'>

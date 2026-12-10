@@ -1,7 +1,10 @@
 $primary-color: #D34A23;
-.line_standart{
+.line_standart, .line_between{
   border-bottom: 1px solid;
   border-color: $primary-color;
+}
+.line_between{
+  margin-top: 20px;
 }
 .line_lite{
   border-bottom: 1px solid;
