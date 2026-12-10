@@ -1,4 +1,5 @@
 import {useState} from 'react';
+import { createPortal } from 'react-dom';
 import green_vet from '../assets/green_vet.svg'
 import list_light2 from '../assets/list_light2.svg'
 import avt from '../assets/avt.svg'
@@ -19,13 +20,16 @@ function Contacts(){
 
     return(
         <section className='contacts_box' id='contacts'>
-            {activeWindow === 3 && <Overlay onClick={Close} />}
-            {activeWindow === 3 &&
-            (<Window 
-                className='active'
-                hrefvk='https://vk.ru/im/convo/67399823?tab=all'
-                onClose = {Close}
-            />
+            {activeWindow === 3 && createPortal(
+                <>
+                    <Overlay onClick={Close} />
+                    <Window
+                        className='active'
+                        hrefvk='https://vk.ru/im/convo/67399823?tab=all'
+                        onClose={Close}
+                    />
+                </>,
+                document.body
             )}
             <div className='left_contact_box'>
                 <div className='box_txt_contact'>
