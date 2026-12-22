@@ -5,7 +5,7 @@
 
 ## 🔗 Демо
 
-**https://www.pro-teen.ru**
+**https://pro-teen.ru**
 
 ---
 
