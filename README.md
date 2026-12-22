@@ -1,11 +1,11 @@
 # PROподростков — сайт центра психологической поддержки
 
-Учебно-коммерческий проект: сайт-визитка центра психологической помощи подросткам и родителям.  
+Коммерческий проект: сайт-визитка центра психологической помощи подросткам и родителям.  
 Сделан на **React + Vite**, собирается в статику и задеплоен на **Yandex Object Storage**.
 
 ## 🔗 Демо
 
-**https://www.pro-teen.ru**
+**https://pro-teen.ru**
 
 ---
 
@@ -15,15 +15,16 @@
 * **Vite** — сборка, dev-сервер, `base` для деплоя
 * **SCSS / CSS** — стили, адаптив, медиазапросы
 * **JavaScript (ES6+)** — модули, деструктуризация, работа с DOM через refs
-* **Git / GitHub** — версионирование, деплой-ветка
+* **Git / GitHub** — версионирование
 * **Yandex Object Storage** — статический хостинг
 * **Yandex Certificate Manager** — HTTPS (Let's Encrypt)
-* **Reg.ru** — домен и DNS (CNAME)
+* **Reg.ru** — домен и DNS
 
 ---
 
 ## 📁 Структура проекта
 
+```text
 pro-teen/
 ├── public/                  # статика без хешей
 ├── src/
@@ -41,13 +42,16 @@ pro-teen/
 ├── package.json
 ├── vite.config.js
 └── README.md
+```
 
 ---
 
 ## 🚀 Запуск локально
 
+```bash
 npm install
 npm run dev
+```
 
 Откроется `http://localhost:5173/`
 
@@ -55,22 +59,28 @@ npm run dev
 
 ## 📦 Сборка
 
+```bash
 npm run build
+```
 
 Результат — папка `dist/`:
 
+```text
 dist/
 ├── assets/
 ├── icons.svg
 ├── index.html
 └── logo_pro.svg
+```
 
 В `vite.config.js`:
 
+```js
 export default defineConfig({
   plugins: [react()],
   base: './',
 })
+```
 
 ---
 
@@ -83,14 +93,13 @@ export default defineConfig({
 * Кастомные компоненты: кнопки, окна, оверлеи
 * Работа с ассетами: SVG-логотипы, PNG-иллюстрации
 * Деплой статики на облачный хостинг
-* Настройка домена, DNS-записи CNAME, HTTPS-сертификата
+* Настройка домена, DNS, HTTPS-сертификата
 
 ---
 
 ## ⚠️ Ограничения
 
 * **SPA-роутинг**: хостинг не поддерживает `try_files`. При обновлении внутреннего маршрута (`/programs`) будет 404. Навигация работает внутри приложения.
-* **HTTPS только на `www`**: корневой домен без `www` по HTTPS не откроется.
 * **Публичный доступ** к объектам обязателен для хостинга.
 * **DNS-распространение**: после смены NS/CNAME — до 24–48 часов.
 
@@ -98,15 +107,16 @@ export default defineConfig({
 
 ## 🧪 Проверка
 
-nslookup -type=CNAME www.pro-teen.ru 8.8.8.8
-curl -I https://www.pro-teen.ru
+```bash
+nslookup pro-teen.ru 8.8.8.8
+curl -I https://pro-teen.ru
+```
 
 ---
 
 ## 📌 Итог
 
-* Основной адрес: **https://www.pro-teen.ru**
-* Корень: редирект по HTTP на `www`
+* Основной адрес: **https://pro-teen.ru**
 * Хостинг: Yandex Object Storage
 * Сертификат: Let's Encrypt (Certificate Manager)
 * Деплой: `npm run build` → загрузить `dist/` в бакет
